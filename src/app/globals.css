@@ -24,5 +24,214 @@
 @layer base {
   body {
     @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-white;
-    }
+  }
+}
+
+body {
+  background: #fffaf0;
+  color: #183c32;
+}
+.shelf {
+  max-width: 940px;
+  width: 92%;
+  margin: auto;
+  padding-bottom: 70px;
+  overflow-wrap: anywhere;
+}
+.shelf :where(header, article, form, .inventory, .codes, .counter) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.shelf header {
+  padding: 20px 0;
+  font-size: 13px;
+}
+.shelf header strong,
+.shelf h1,
+.shelf h2 {
+  font: bold 32px/1 Georgia;
+  letter-spacing: -0.06em;
+}
+.shelf header strong {
+  font-style: italic;
+}
+.shelf .counter {
+  background: #c9efd9;
+  border: 2px solid;
+  border-radius: 18px;
+  padding: 4%;
+  gap: 14px;
+  position: relative;
+}
+.shelf h1 {
+  font-size: clamp(46px, 7vw, 76px);
+}
+.shelf p {
+  margin: 12px 0 20px;
+}
+.shelf svg {
+  width: 35%;
+}
+.shelf .codes {
+  justify-content: flex-start;
+  gap: 8px;
+}
+.shelf :is(button, a, input) {
+  padding: 12px 16px;
+  border: 1.5px solid #183c32;
+  border-radius: 10px;
+  background: #fffdf4;
+  color: #183c32;
+  font-weight: 600;
+  min-height: 46px;
+}
+.shelf .codes a:first-child,
+.shelf form button:first-of-type {
+  background: #183c32;
+  color: white;
+}
+.codes i {
+  display: inline-block;
+  width: 23px;
+  height: 15px;
+  background: repeating-linear-gradient(
+    90deg,
+    white 0 2px,
+    transparent 2px 4px,
+    white 4px 5px,
+    transparent 5px 8px
+  );
+  vertical-align: middle;
+}
+.shelf form {
+  margin: 18px 0 36px;
+  gap: 8px;
+}
+.shelf form input,
+.shelf article div {
+  flex: 1;
+  min-width: 0;
+}
+.shelf input[type="number"] {
+  max-width: 88px;
+}
+.shelf .inventory {
+  padding-bottom: 16px;
+  border-bottom: 2px solid;
+}
+.shelf h3 {
+  padding: 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+}
+.shelf article {
+  padding: 14px 0;
+  border-bottom: 1px solid #b9c4b7;
+  gap: 6px;
+}
+.shelf article button {
+  padding: 8px;
+  min-width: 44px;
+}
+.shelf small {
+  display: block;
+  color: #506459;
+}
+.shelf output {
+  min-width: 25px;
+  text-align: center;
+}
+.shelf button:disabled {
+  opacity: 0.5;
+}
+.shelf :is(a, button):hover {
+  box-shadow: 0 3px #e49e43;
+}
+.shelf .adjust {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+}
+body main:not(.shelf) {
+  max-width: 680px;
+}
+body main:not(.shelf) button.bg-blue-600 {
+  background: #183c32;
+}
+@media (max-width: 720px) {
+  .shelf .counter {
+    padding: 20px 14px;
+  }
+  .shelf .counter > div {
+    width: 100%;
+  }
+  .shelf svg {
+    width: 27%;
+    position: absolute;
+    top: 16px;
+    right: 10px;
+  }
+  .shelf p {
+    max-width: 68%;
+    font-size: 15px;
+  }
+  .shelf .codes a {
+    flex: auto;
+    text-align: center;
+    padding: 12px 6px;
+    font-size: 14px;
+  }
+  .shelf .inventory input {
+    width: 100%;
+  }
+  .shelf article div {
+    flex-basis: 75%;
+  }
+  .shelf .adjust {
+    grid-template-columns: 1fr 1fr;
+  }
+  .shelf .adjust input:first-child {
+    grid-column: 1/-1;
+  }
+  .shelf h1 {
+    font-size: clamp(35px, 10vw, 54px);
+  }
+}
+@media (max-width: 720px) {
+  .shelf article {
+    display: grid;
+    grid-template-columns: 44px 44px 44px 1fr;
+    justify-items: center;
+    gap: 6px;
+  }
+  .shelf article img {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .shelf article div {
+    grid-row: 1;
+    grid-column: 1/-1;
+    width: 100%;
+    padding: 6px 0;
+  }
+  .shelf article img + div {
+    grid-column: 2/-1;
+  }
+  .shelf article button:last-child {
+    justify-self: end;
+  }
+  .shelf .codes a {
+    min-height: 48px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+  }
+}
+body main:not(.shelf) > div > div:first-child {
+  flex-wrap: wrap;
+  gap: 12px;
 }

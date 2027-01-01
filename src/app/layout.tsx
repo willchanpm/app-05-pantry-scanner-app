@@ -6,7 +6,7 @@ import ClientLayout from "@/components/ClientLayout";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "PantrySnap - Track Your Pantry Items",
+  title: "MealMate - Track Your Pantry Items",
   description:
     "Keep track of your pantry items by scanning barcodes or entering them manually.",
   icons: {
