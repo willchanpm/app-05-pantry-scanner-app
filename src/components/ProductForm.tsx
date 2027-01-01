@@ -3,11 +3,8 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
-interface ProductFormProps {
-  barcode: string | null;
-  onSubmit: (barcode: string, productData?: ProductData) => Promise<void>;
-  isLoading?: boolean;
-}
+import { useRouter } from "next/navigation";
+import { useStorage } from "@/contexts/StorageContext";
 
 interface ProductData {
   name: string;
@@ -19,14 +16,13 @@ interface ProductData {
   nutriments: any | null;
 }
 
-export default function ProductForm({
-  barcode,
-  onSubmit,
-  isLoading = false,
-}: ProductFormProps) {
+export default function ProductForm({ barcode }: { barcode: string }) {
+  const router = useRouter();
+  const { addItem } = useStorage();
+  const [isLoading, setSaving] = useState(false);
   const [productData, setProductData] = useState<ProductData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [isLoadingProduct, setIsLoadingProduct] = useState(false);
+  const [isLoadingProduct, setIsLoadingProduct] = useState(true);
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -53,7 +49,7 @@ export default function ProductForm({
         setProductData(data);
       } catch (err) {
         setError(
-          err instanceof Error ? err.message : "Failed to fetch product"
+          err instanceof Error ? err.message : "Failed to fetch product",
         );
         setProductData(null);
       } finally {
@@ -64,15 +60,34 @@ export default function ProductForm({
     fetchProduct();
   }, [barcode]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (barcode) {
-      await onSubmit(barcode, productData || undefined);
+    if (!barcode || isLoadingProduct || isLoading) return;
+    setSaving(true);
+    try {
+      addItem({
+        name: productData?.name?.trim() || `Product ${barcode}`,
+        barcode,
+        quantity: 1,
+        imageUrl: productData?.imageUrl || undefined,
+        brand: productData?.brand,
+        categories: productData?.categories,
+        ingredients: productData?.ingredients,
+        nutriments: productData?.nutriments,
+      });
+
+      router.push("/pantry");
+    } catch {
+      setSaving(false);
+      setError("Couldn’t save this item. Please try again.");
     }
-  };
+  }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-md mx-auto space-y-6">
+    <form
+      onSubmit={handleSubmit}
+      className="max-w-md mx-auto space-y-6 break-words"
+    >
       <div className="text-center">
         <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">
           Product Details

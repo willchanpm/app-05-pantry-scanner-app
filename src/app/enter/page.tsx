@@ -1,48 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+
 import ProductForm from "@/components/ProductForm";
 import Link from "next/link";
-import { useStorage } from "@/contexts/StorageContext";
-
-interface ProductData {
-  name: string;
-  brand: string;
-  imageUrl: string | null;
-  quantity: string | null;
-  categories: string | null;
-  ingredients: string | null;
-  nutriments: any | null;
-}
 
 export default function EnterPage() {
-  const router = useRouter();
-  const { addItem } = useStorage();
   const [barcode, setBarcode] = useState("");
   const [error, setError] = useState("");
   const [showProductForm, setShowProductForm] = useState(false);
-
-  const handleSubmit = async (barcode: string, productData?: ProductData) => {
-    try {
-      // Add item to local storage with product data if available
-      addItem({
-        name: productData?.name || `Product ${barcode}`,
-        barcode,
-        quantity: 1,
-        imageUrl: productData?.imageUrl || undefined,
-        brand: productData?.brand,
-        categories: productData?.categories,
-        ingredients: productData?.ingredients,
-        nutriments: productData?.nutriments,
-      });
-
-      router.push("/pantry");
-    } catch (error) {
-      console.error("Error saving product:", error);
-      alert("Failed to save product. Please try again.");
-    }
-  };
 
   const handleBarcodeSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -103,7 +69,7 @@ export default function EnterPage() {
           </form>
         ) : (
           <div className="mt-8">
-            <ProductForm barcode={barcode} onSubmit={handleSubmit} />
+            <ProductForm barcode={barcode} />
           </div>
         )}
       </div>

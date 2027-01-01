@@ -1,55 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+
 import BarcodeScanner from "@/components/BarcodeScanner";
 import ProductForm from "@/components/ProductForm";
 import Link from "next/link";
-import { useStorage } from "@/contexts/StorageContext";
 
 export default function ScanPage() {
-  const router = useRouter();
-  const { addItem } = useStorage();
   const [scannedBarcode, setScannedBarcode] = useState<string | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const [capturedImage, setCapturedImage] = useState<string | null>(null);
-
-  const handleScan = (barcode: string) => {
-    setScannedBarcode(barcode);
-  };
-
-  const handleSave = async () => {
-    if (!scannedBarcode) {
-      alert("Please scan or enter a barcode first");
-      return;
-    }
-
-    try {
-      setIsSaving(true);
-
-      // Add item to local storage
-      addItem({
-        name: `Product ${scannedBarcode}`,
-        barcode: scannedBarcode,
-        quantity: 1,
-        imageUrl: capturedImage || undefined,
-      });
-
-      // Clear the form
-      setScannedBarcode(null);
-      setCapturedImage(null);
-
-      // Show success message and redirect
-      alert("Product saved successfully!");
-      router.push("/pantry");
-    } catch (error) {
-      console.error("Error saving product:", error);
-      alert("Failed to save product. Please try again.");
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
   return (
     <main className="container mx-auto px-4 py-8">
       <div className="max-w-4xl mx-auto">
@@ -65,13 +23,9 @@ export default function ScanPage() {
 
         <div className="flex-1 p-4">
           {!scannedBarcode ? (
-            <BarcodeScanner onScan={handleScan} />
+            <BarcodeScanner onScan={setScannedBarcode} />
           ) : (
-            <ProductForm
-              barcode={scannedBarcode}
-              onSubmit={handleSave}
-              isLoading={isSaving}
-            />
+            <ProductForm barcode={scannedBarcode} />
           )}
         </div>
       </div>
