@@ -21,19 +21,13 @@ export default function EnterPage() {
   };
 
   return (
-    <main className="container mx-auto px-4 py-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-            Enter Barcode
-          </h1>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200 px-4 py-2 rounded-lg"
-          >
-            ← Back to Home
-          </Link>
-        </div>
+    <main className="barcodeScreen">
+      <header>
+        <Link href="/">MealMate</Link>
+        <Link href="/">← My pantry</Link>
+      </header>
+      <div>
+        <h1>Enter barcode</h1>
 
         {!showProductForm ? (
           <form
@@ -50,6 +44,7 @@ export default function EnterPage() {
               <input
                 type="text"
                 id="barcode"
+                inputMode="numeric"
                 value={barcode}
                 onChange={(e) => setBarcode(e.target.value)}
                 className="w-full px-4 py-3 text-lg font-mono bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent"

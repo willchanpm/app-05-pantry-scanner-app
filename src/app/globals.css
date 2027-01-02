@@ -235,3 +235,58 @@ body main:not(.shelf) > div > div:first-child {
   flex-wrap: wrap;
   gap: 12px;
 }
+
+body main.barcodeScreen {
+  width: min(92%, 940px);
+  padding: 0 0 50px;
+  margin: auto;
+  color: #183c32;
+}
+.barcodeScreen header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.barcodeScreen header a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: bold;
+}
+.barcodeScreen header a:first-child {
+  font: italic bold 32px Georgia;
+  letter-spacing: -0.06em;
+}
+.barcodeScreen > div {
+  max-width: 580px;
+  margin: 12px auto;
+  padding: clamp(16px, 4vw, 36px);
+  background: #eff8ed;
+  border: 2px solid;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.barcodeScreen h1 {
+  font: bold clamp(32px, 6vw, 44px)/1.1 Georgia;
+  letter-spacing: -0.05em;
+  margin-bottom: 26px;
+}
+.barcodeScreen #barcode {
+  background: #fffaf0;
+  color: #183c32;
+  border: 1px solid #839789;
+  min-height: 52px;
+}
+.barcodeScreen label[for="barcode"] {
+  color: inherit;
+}
+.barcodeScreen button[type="submit"] {
+  width: 100%;
+  min-height: 48px;
+}
+.barcodeScreen header a:hover {
+  text-decoration: underline;
+}
